@@ -1,0 +1,38 @@
+name: MNQ Opening Range Breakout
+strategy_type: opening_range_breakout
+
+instrument: MNQ
+timeframe_minutes: 5
+timezone: America/New_York
+
+session:
+  start: "09:30"
+  end: "11:00"
+
+opening_range_minutes: 15
+
+entry:
+  trigger: close_breakout
+  use_vwap_filter: true
+
+exit:
+  stop: opposite_side_of_opening_range
+  target_r: 1.5
+  exit_at_session_end: true
+
+filters:
+  min_atr_points: 0
+  max_opening_range_points: 250
+
+risk:
+  contracts: 1
+  max_trades_per_day: 2
+  stop_after_losses: 2
+  max_daily_loss_r: 3.0
+  one_trade_per_direction: true
+
+costs:
+  tick_size: 0.25
+  tick_value: 0.50
+  slippage_ticks_per_side: 1
+  commission_per_contract_round_turn: 2.00
